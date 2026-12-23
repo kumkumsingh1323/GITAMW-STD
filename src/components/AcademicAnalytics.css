@@ -1,0 +1,225 @@
+.academic-analytics {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 2rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid #f0e5eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(67, 25, 45, 0.06);
+}
+
+.academic-analytics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.academic-analytics-header h2 {
+  margin: 0 0 0.35rem;
+  color: #24202a;
+  font-size: 1.2rem;
+}
+
+.academic-analytics-header p {
+  max-width: 720px;
+  margin: 0;
+  color: #77717a;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.academic-analytics-filter {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 150px;
+  color: #6a626d;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.academic-analytics-filter select,
+.academic-analytics-search input {
+  min-height: 42px;
+  border: 1px solid #e8dce3;
+  border-radius: 9px;
+  background: #fff;
+  color: #302833;
+  font: inherit;
+}
+
+.academic-analytics-filter select {
+  padding: 0.55rem 0.7rem;
+}
+
+.academic-analytics-search {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.75rem;
+  border: 1px solid #e8dce3;
+  border-radius: 10px;
+  color: #89818a;
+}
+
+.academic-analytics-search:focus-within,
+.academic-analytics-filter select:focus-visible {
+  border-color: #e91e63;
+  outline: 3px solid rgba(233, 30, 99, 0.12);
+}
+
+.academic-analytics-search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+}
+
+.academic-analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.academic-analytics-summary > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+  padding: 0.9rem;
+  border: 1px solid #f1e8ed;
+  border-radius: 12px;
+  background: #fff9fc;
+  color: #e91e63;
+}
+
+.academic-analytics-summary span {
+  color: #776d77;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.academic-analytics-summary strong {
+  grid-column: 2;
+  color: #29232c;
+  font-size: 1.2rem;
+}
+
+.academic-analytics-rankings {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.academic-ranking-section {
+  min-width: 0;
+}
+
+.academic-ranking-section h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.8rem;
+  color: #312a33;
+  font-size: 1rem;
+}
+
+.academic-ranking-section h3 span {
+  color: #8a808b;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.academic-ranking-group {
+  margin-top: 0.7rem;
+  overflow: hidden;
+  border: 1px solid #eee6eb;
+  border-radius: 11px;
+}
+
+.academic-ranking-group h4 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: #fff7fa;
+  color: #443944;
+  font-size: 0.86rem;
+}
+
+.academic-ranking-group h4 small {
+  color: #8a6576;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.academic-ranking-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.academic-ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.academic-ranking-table th,
+.academic-ranking-table td {
+  padding: 0.65rem 0.8rem;
+  border-top: 1px solid #f1edf0;
+  white-space: nowrap;
+}
+
+.academic-ranking-table th {
+  color: #807681;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.academic-ranking-table td {
+  color: #4c444e;
+}
+
+.academic-ranking-table td strong {
+  color: #c2185b;
+}
+
+.academic-analytics-empty {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed #e6d9e1;
+  border-radius: 10px;
+  color: #817783;
+  text-align: center;
+  font-size: 0.87rem;
+}
+
+.academic-analytics-error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff1f2;
+  color: #b42338;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 680px) {
+  .academic-analytics-header {
+    flex-direction: column;
+  }
+
+  .academic-analytics-filter {
+    width: 100%;
+  }
+
+  .academic-analytics-summary {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,4 @@
+/* Re-uses StudentLayout styles for identical structure */
+.faculty-layout { display: flex; height: 100vh; background-color: var(--color-black); overflow: hidden; }
+.faculty-sidebar { width: 260px; height: calc(100vh - 2rem); margin: 1rem; display: flex; flex-direction: column; padding: 1.5rem 1rem; }
+.faculty-main { flex: 1; display: flex; flex-direction: column; padding: 1rem 1rem 1rem 0; position: relative; overflow: hidden; }

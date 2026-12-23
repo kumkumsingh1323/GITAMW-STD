@@ -1,0 +1,7 @@
+.admin-dashboard { }
+.admin-stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+.admin-stat-card { padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+.admin-stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.admin-stat-value { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.admin-stat-label { color: #aaa; font-size: 0.85rem; font-weight: 500; margin-top: 4px; }
+.admin-main-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; }

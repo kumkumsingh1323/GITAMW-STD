@@ -1,0 +1,192 @@
+/* ===== ACADEMICS PAGE ===== */
+.academics-page { min-height: 100vh; }
+.academics-hero { background: linear-gradient(135deg, #fff 0%, #FFF7FA 60%, #f3e8ff 100%); }
+
+.acad-section { padding: 4rem 2rem; }
+.acad-container { max-width: 1100px; margin: 0 auto; }
+.section-subtitle { color: #888; font-size: 0.95rem; margin-top: 0.25rem; }
+
+/* Department Cards */
+.dept-list { display: flex; flex-direction: column; gap: 1rem; }
+.dept-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+.dept-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.dept-card.expanded { border-color: #FFE5EF; box-shadow: 0 8px 28px rgba(247,37,104,0.1); }
+.dept-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  user-select: none;
+}
+.dept-left { display: flex; align-items: center; gap: 1.25rem; }
+.dept-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.dept-code { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+.dept-name { font-size: 1.05rem; font-weight: 700; color: #111; }
+.dept-intake { font-size: 0.78rem; color: #888; margin-top: 2px; }
+.dept-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.dept-toggle-btn:hover { background: #FFF7FA; }
+
+.dept-card-body {
+  padding: 0 2rem 2rem;
+  border-top: 1px solid #f5f5f5;
+  animation: fadeIn 0.3s ease;
+}
+.dept-desc { color: #555; line-height: 1.8; margin-bottom: 1.25rem; padding-top: 1.25rem; }
+.dept-highlights-title { font-size: 0.85rem; font-weight: 700; color: #111; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.dept-highlights { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.25rem; }
+.dept-highlights li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: #555; }
+.highlight-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dept-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.dept-link-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* Diploma Grid */
+.diploma-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.diploma-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+  gap: 0.5rem;
+}
+.diploma-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); border-color: #FFE5EF; }
+.diploma-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.diploma-code { font-size: 1.2rem; font-weight: 900; }
+.diploma-name { font-size: 0.82rem; color: #666; line-height: 1.4; }
+.diploma-arrow { font-size: 1.2rem; color: #ccc; margin-top: 0.5rem; transition: color 0.2s; }
+.diploma-card:hover .diploma-arrow { color: #F72568; }
+
+/* Resources */
+.resources-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.resource-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: all 0.2s;
+}
+.resource-card:hover { border-color: #FFE5EF; box-shadow: 0 6px 20px rgba(247,37,104,0.08); }
+.resource-content { flex: 1; }
+.resource-title { font-size: 0.88rem; font-weight: 700; color: #111; margin-bottom: 0.35rem; }
+.resource-desc { font-size: 0.78rem; color: #888; line-height: 1.5; margin-bottom: 0.5rem; }
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #F72568;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.resource-link:hover { opacity: 0.75; }
+
+/* EAMCET Banner */
+.eamcet-banner {
+  background: linear-gradient(135deg, #F72568 0%, #d91e5a 100%);
+  padding: 3rem 2rem;
+}
+.eamcet-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.eamcet-banner h2 { color: #fff; font-size: 1.6rem; margin-bottom: 0.5rem; }
+.eamcet-banner p { color: rgba(255,255,255,0.85); font-size: 1rem; }
+.eamcet-banner strong { color: #fff; }
+.eamcet-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.eamcet-banner .btn-primary {
+  background: #fff;
+  color: #F72568;
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+}
+.eamcet-banner .btn-primary:hover {
+  background: #FFF7FA;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+.btn-outline-white {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.6);
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .resources-grid { grid-template-columns: repeat(2, 1fr); }
+  .diploma-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .dept-card-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .dept-highlights { grid-template-columns: 1fr; }
+  .diploma-grid { grid-template-columns: repeat(2, 1fr); }
+  .resources-grid { grid-template-columns: 1fr; }
+  .eamcet-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  .diploma-grid { grid-template-columns: 1fr 1fr; }
+}

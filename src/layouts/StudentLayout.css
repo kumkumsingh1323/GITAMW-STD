@@ -1,0 +1,230 @@
+/* ===== DASHBOARD LAYOUT (shared by student/faculty/admin) ===== */
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+  background: #f8f8fa;
+  overflow: hidden;
+}
+
+/* Welcome Overlay */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.welcome-content {
+  text-align: center;
+}
+.welcome-content h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 0.5rem;
+}
+.welcome-content p {
+  font-size: 1.1rem;
+  color: #888;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 260px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-brand span {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+}
+.sidebar-nav {
+  flex: 1;
+  padding: 0.75rem 0;
+  overflow-y: auto;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 1.5rem;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.sidebar-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+.sidebar-link.active {
+  color: #F72568;
+  background: rgba(247,37,104,0.08);
+  border-left-color: #F72568;
+  font-weight: 600;
+}
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 1.5rem;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+}
+.sidebar-logout:hover {
+  color: #F72568;
+  background: rgba(247,37,104,0.08);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 36px;
+  z-index: 50;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f5f5f5;
+  padding: 8px 16px;
+  border-radius: 10px;
+  width: 320px;
+}
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #111;
+  width: 100%;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.topbar-icon-btn {
+  position: relative;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  color: #555;
+  display: flex;
+  transition: all 0.2s;
+}
+.topbar-icon-btn:hover {
+  background: #FFE5EF;
+  color: #F72568;
+  transform: none;
+  box-shadow: none;
+}
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: #F72568;
+  border-radius: 50%;
+}
+.topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F72568, #f3e8ff);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.profile-info {
+  display: flex;
+  flex-direction: column;
+}
+.profile-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111;
+}
+.profile-role {
+  font-size: 0.72rem;
+  color: #999;
+}
+
+/* ===== MAIN CONTENT ===== */
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.dashboard-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  /* Keep overflow-y here for scrolling, but DON'T use transform/will-change 
+     so that position:fixed children escape to the viewport correctly */
+  position: relative;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar { width: 60px; }
+  .sidebar-brand span,
+  .sidebar-link span,
+  .sidebar-logout span { display: none; }
+  .sidebar-link { padding: 12px; justify-content: center; border-left: none; }
+  .sidebar-brand { justify-content: center; padding: 1rem 0.5rem; }
+  .sidebar-logout { justify-content: center; padding: 12px; }
+  .dashboard-content { padding: 1rem; }
+  .search-box { width: 180px; }
+  .profile-info { display: none; }
+}

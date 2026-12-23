@@ -1,0 +1,70 @@
+/* ===== PROJECTS PAGE ===== */
+.proj-page { max-width: 1200px; }
+.proj-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.proj-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.2rem; }
+.proj-header p { color: #888; font-size: 0.9rem; }
+.proj-header-right { display: flex; align-items: center; gap: 1rem; }
+.proj-total { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: #666; background: #fff; padding: 8px 16px; border-radius: 10px; border: 1px solid #eee; }
+
+/* Grid */
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+.proj-card {
+  background: #fff; border: 1px solid #f0f0f0; border-radius: 14px; padding: 1.5rem;
+  transition: all 0.3s ease; animation: fadeIn 0.4s ease forwards; opacity: 0;
+  display: flex; flex-direction: column;
+}
+.proj-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); transform: translateY(-3px); }
+.proj-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.proj-icon { 
+  width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #FFE5EF, #f3e8ff);
+  display: flex; align-items: center; justify-content: center; color: #F72568; 
+}
+.proj-title { font-size: 1.1rem; font-weight: 800; color: #111; margin-bottom: 0.5rem; }
+.proj-desc { font-size: 0.85rem; color: #666; margin-bottom: 1.25rem; line-height: 1.5; flex-grow: 1; }
+.proj-tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+.proj-tech-chip { 
+  font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; 
+  background: #f5f5f5; color: #555; border: 1px solid #eee;
+}
+
+.proj-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid #f0f0f0; }
+.proj-link { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: #F72568; text-decoration: none; transition: color 0.2s; }
+.proj-link:hover { color: #c4175b; }
+.proj-action-btn { background: none; border: none; color: #999; cursor: pointer; padding: 4px; transition: color 0.2s; }
+.proj-action-btn:hover { color: #ef4444; }
+
+/* Upload Modal (Reused styles similar to Certificates) */
+.upload-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.upload-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+.upload-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.upload-modal-header h3 { font-size: 1.2rem; font-weight: 700; }
+.close-btn { background: none; border: none; color: #999; cursor: pointer; padding: 4px; }
+.close-btn:hover { color: #F72568; }
+.upload-form label { display: block; font-size: 0.82rem; font-weight: 600; color: #333; margin-bottom: 4px; margin-top: 1rem; }
+.upload-form label:first-child { margin-top: 0; }
+.upload-form input, .upload-form textarea {
+  width: 100%; padding: 10px 14px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 0.95rem;
+  outline: none; transition: border-color 0.2s; background: #fff; box-sizing: border-box;
+}
+.upload-form input:focus, .upload-form textarea:focus { border-color: #F72568; background: #fff; }
+.upload-form textarea { resize: vertical; min-height: 80px; }

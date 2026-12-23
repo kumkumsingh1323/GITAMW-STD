@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GITMW Digital Campus</string>
+    <string name="title_activity_main">GITMW Digital Campus</string>
+    <string name="package_name">com.gitmw.digitalcampus</string>
+    <string name="custom_url_scheme">com.gitmw.digitalcampus</string>
+</resources>

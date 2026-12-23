@@ -1,0 +1,5 @@
+.admin-layout { display: flex; height: 100vh; background-color: var(--color-black); overflow: hidden; }
+.admin-sidebar { width: 260px; height: calc(100vh - 2rem); margin: 1rem; display: flex; flex-direction: column; padding: 1.5rem 1rem; }
+.admin-main { flex: 1; display: flex; flex-direction: column; padding: 1rem 1rem 1rem 0; position: relative; overflow: hidden; }
+.admin-active { background: rgba(230, 0, 57, 0.1) !important; color: var(--color-crimson) !important; border-color: rgba(230, 0, 57, 0.2) !important; }
+.admin-active .link-icon { color: var(--color-crimson) !important; }

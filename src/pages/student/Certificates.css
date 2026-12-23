@@ -1,0 +1,78 @@
+/* ===== CERTIFICATES PAGE ===== */
+.cert-page { max-width: 1200px; }
+.cert-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.cert-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.2rem; }
+.cert-header p { color: #888; font-size: 0.9rem; }
+.cert-header-right { display: flex; align-items: center; gap: 1rem; }
+.cert-total { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: #666; background: #fff; padding: 8px 16px; border-radius: 10px; border: 1px solid #eee; }
+
+/* Filter Chips */
+.cert-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.filter-chip {
+  padding: 6px 16px; border-radius: 20px; border: 1.5px solid #eee; background: #fff;
+  font-size: 0.82rem; font-weight: 500; color: #666; cursor: pointer; transition: all 0.2s;
+}
+.filter-chip:hover { border-color: #F72568; color: #F72568; }
+.filter-chip.active { background: #FFE5EF; border-color: #F72568; color: #F72568; font-weight: 600; }
+
+/* Grid */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.cert-card {
+  background: #fff; border: 1px solid #f0f0f0; border-radius: 12px; padding: 1.25rem;
+  transition: all 0.3s ease; animation: fadeIn 0.4s ease forwards; opacity: 0;
+}
+.cert-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.06); transform: translateY(-2px); }
+.cert-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.cert-badge { font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+.cert-date { font-size: 0.72rem; color: #bbb; }
+.cert-title { font-size: 0.95rem; font-weight: 700; color: #111; margin-bottom: 0.25rem; }
+.cert-issuer { font-size: 0.82rem; color: #999; margin-bottom: 1rem; }
+.cert-actions { display: flex; gap: 6px; }
+.cert-action-btn {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid #eee; background: #fafafa;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: #888; transition: all 0.2s;
+}
+.cert-action-btn:hover { background: #FFE5EF; color: #F72568; border-color: #FFE5EF; transform: none; box-shadow: none; }
+.cert-action-btn.danger:hover { background: #fef2f2; color: #ef4444; border-color: #fecaca; }
+
+/* Upload Modal */
+.upload-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.upload-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+.upload-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.upload-modal-header h3 { font-size: 1.2rem; font-weight: 700; }
+.close-btn { background: none; border: none; color: #999; cursor: pointer; padding: 4px; }
+.close-btn:hover { color: #F72568; transform: none; box-shadow: none; }
+.upload-form label { display: block; font-size: 0.82rem; font-weight: 600; color: #333; margin-bottom: 4px; margin-top: 1rem; }
+.upload-form label:first-child { margin-top: 0; }
+.upload-form input, .upload-form select {
+  width: 100%; padding: 10px 14px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 0.95rem;
+  outline: none; transition: border-color 0.2s; background: #fff; box-sizing: border-box; color: #111;
+}
+.upload-form input:focus, .upload-form select:focus { border-color: #F72568; background: #fff; }
+.file-drop {
+  border: 2px dashed #eee; border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer;
+  transition: border-color 0.2s; margin-bottom: 1.5rem;
+}
+.file-drop:hover { border-color: #F72568; }
+.file-drop p { font-size: 0.9rem; color: #888; margin-top: 0.5rem; }
+.file-drop span { font-size: 0.75rem; color: #bbb; }
