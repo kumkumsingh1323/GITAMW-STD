@@ -4,6 +4,7 @@ import { useAuth } from '../../auth/AuthContext';
 import { db } from '../../firebase';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { matchesStudentAudience } from '../../utils/studentAudience';
+import { DEMO_MATERIALS } from '../../utils/demoStudentData';
 
 const getIcon = (type) => {
   if (type === 'file') return <FileText size={24} color="#ef4444" />;
@@ -25,7 +26,11 @@ export default function Materials() {
       // Filter based on target (Year, Branch, Semester) or "All"
       data = data.filter(item => matchesStudentAudience(item, user));
       data.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-      setMaterials(data);
+      setMaterials(data.length ? data : DEMO_MATERIALS);
+      setLoading(false);
+    }, (error) => {
+      console.error('Error fetching study materials:', error);
+      setMaterials(DEMO_MATERIALS);
       setLoading(false);
     });
     return () => unsub();

@@ -4,6 +4,7 @@ import { useAuth } from '../../auth/AuthContext';
 import { db } from '../../firebase';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { matchesStudentAudience } from '../../utils/studentAudience';
+import { DEMO_HACKATHONS } from '../../utils/demoStudentData';
 
 export default function Hackathons() {
   const { user } = useAuth();
@@ -17,10 +18,11 @@ export default function Hackathons() {
       let data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       data = data.filter(item => matchesStudentAudience(item, user));
       data.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-      setHackathons(data);
+      setHackathons(data.length ? data : DEMO_HACKATHONS);
       setLoading(false);
     }, (err) => {
       console.error('Error fetching hackathons:', err);
+      setHackathons(DEMO_HACKATHONS);
       setLoading(false);
     });
     return () => unsub();

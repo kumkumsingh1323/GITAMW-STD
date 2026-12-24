@@ -4,6 +4,7 @@ import { useAuth } from '../../auth/AuthContext';
 import { db } from '../../firebase';
 import { collection, query, where, onSnapshot, doc, setDoc } from 'firebase/firestore';
 import { matchesStudentAudience } from '../../utils/studentAudience';
+import { DEMO_ASSIGNMENTS } from '../../utils/demoStudentData';
 
 export default function Assignments() {
   const { user } = useAuth();
@@ -19,7 +20,11 @@ export default function Assignments() {
       let data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       data = data.filter(item => matchesStudentAudience(item, user));
       data.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-      setAssignments(data);
+      setAssignments(data.length ? data : DEMO_ASSIGNMENTS);
+      setLoading(false);
+    }, (error) => {
+      console.error('Error fetching assignments:', error);
+      setAssignments(DEMO_ASSIGNMENTS);
       setLoading(false);
     });
     return () => unsub();
