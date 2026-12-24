@@ -2,6 +2,7 @@
 
 GITAMW Digital Campus is a role-based college portal for students, faculty, and administrators. It combines academic, communication, event, career, and campus-management features in a responsive React web application with Android support through Capacitor.
 
+deployed link :- https://gitamw.vercel.app
 ## Features
 
 - Role-based portals for students, faculty, and administrators
